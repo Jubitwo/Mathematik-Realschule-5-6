@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-lo-mintext-in=".discovery, .coach-picture, .chapter figure, .question-visual" data-lo-mintext-px="14" data-lo-zoom-in=".discovery" data-lo-zoom-max="2.2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -309,6 +309,22 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style id="lernoptik">
 /* ===== Lernoptik „Karoheft“ v1 – gemeinsame Gestaltung aller Lernseiten (Mathe & Physik) =====
    Farbe hat Bedeutung, auf jeder Seite gleich:
@@ -408,11 +424,74 @@ h2,h3{color:var(--lo-tinte)}
 .toc-grid a{border-color:#b9cdf2}
 .intro,.chapter,.toc{box-shadow:none}
 .discovery-feedback{background:var(--lo-gelb-hell)!important;border:1.5px dashed #d9b52c!important;color:var(--lo-tinte)!important}
+/* ---- Verständlichkeit am Handy ---- */
+/* Entdeckerstation: Auftrag → Bild → Ergebnis → Regler, damit man beim Verstellen sieht, was passiert */
+.discovery{display:flex!important;flex-direction:column}
+.discovery>*{order:5}
+.discovery>h3{order:0}.discovery>.discovery-intro{order:1}
+.discovery>[data-visual],.discovery>.discovery-visual,.discovery>svg,.discovery>figure,.discovery>.discovery-bars,.discovery>.discovery-track,.discovery>.discovery-bar,.discovery>.bar-scale,.discovery>.discovery-grid{order:2}
+.discovery>.discovery-result{order:3}
+.discovery>.discovery-controls{order:4}
+.discovery>.discovery-feedback{order:6}
+.discovery>.step-next{order:7}
+/* Hilfe-Baustein: Bild-Knöpfe und Tipp-Knopf */
+.coach-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.coach-tabs button{min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--lo-blau);background:var(--lo-karte);color:var(--lo-blau);font-weight:600}
+.coach-tabs button[aria-pressed="true"]{background:var(--lo-blau);color:#fff}
+.coach-tip{min-height:44px;margin:6px 0;padding:8px 14px;border-radius:10px;border:2px dashed #c9a21c;background:var(--lo-gelb-hell);color:var(--lo-tinte);font-weight:700}
+.coach-steps{background:var(--lo-gelb-hell)!important;border-left:5px solid var(--lo-gelb)}
+.visual-coach .mini-controls{margin:8px 0}
+/* Bildbeschriftungen nie winzig: SVG im Hilfe-Baustein mindestens so breit wie der Platz */
+.coach-picture svg{min-height:120px}
+.coach-caption{font-size:1rem;color:var(--lo-tinte)}
+/* Handy: weniger verschachtelte Rahmen, damit Text und Bild Platz haben */
+@media (max-width:600px){
+  .chapter{padding:12px!important}
+  .learning-panel,.discovery,.mini-lab,.visual-coach,.experiment-task,.question-card{padding:10px!important;margin-left:0!important;margin-right:0!important}
+  .chapter details{padding:8px!important}
+  .visual-coach{border-width:1px}
+}
+/* Regler-Beschriftung über dem Regler (nicht daneben), kompakt */
+.discovery-controls>label,.mini-controls>label{display:flex!important;flex-direction:column;align-items:stretch!important;gap:2px!important;padding:8px 10px!important}
+.discovery-controls>label .lo-regler,.mini-controls>label .lo-regler{width:100%}
+.discovery-controls{gap:8px!important}
+[data-visual="fraction-pie"]{width:130px!important;height:130px!important;margin:.5rem auto!important}
+.discovery>.experiment-expression{order:1}
+.discovery>.model-tiles{order:2}
+.discovery>.check-order-form{order:3}
+/* Bildgruppe der Entdeckerstation */
+.discovery>.lo-bildgruppe{order:2;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.lo-bildgruppe .discovery-grid{order:0}
+/* Handy: Bild bleibt oben stehen, Ergebnis bleibt unten sichtbar, Regler dazwischen */
+@media (max-width:700px){
+  .discovery>.lo-bildgruppe{position:sticky;top:0;z-index:3;background:var(--lo-karte);padding:6px 0 8px;box-shadow:0 6px 8px -6px rgb(23 33 46 / 25%)}
+  .discovery>.lo-bildgruppe svg{max-height:34vh;width:100%}
+  .discovery>.lo-bildgruppe [data-visual="fraction-pie"]{width:110px!important;height:110px!important}
+  .discovery>.discovery-result{order:5!important;position:sticky;bottom:0;z-index:3;margin-top:8px;box-shadow:0 -6px 8px -6px rgb(23 33 46 / 25%)}
+  .discovery>.discovery-feedback{order:6}
+}
+/* Stufenwahl */
+.stufen-wahl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 12px}
+.stufen-titel{font-weight:700;color:var(--lo-tinte);margin-right:2px}
+.stufen-wahl button{min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid var(--lo-blau);background:var(--lo-karte);color:var(--lo-blau);font-weight:700;font-size:1rem}
+.stufen-wahl button[aria-pressed="true"]{background:var(--lo-blau);color:#fff}
+/* Missionen */
+.discovery>.mission{order:1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:var(--lo-blau-hell);border:2px solid var(--lo-blau);color:var(--lo-tinte);font-size:1.02rem}
+.mission.geschafft{background:var(--lo-gruen-hell);border-color:var(--lo-gruen)}
+.mission-sterne{font-size:1.1rem;letter-spacing:2px;white-space:nowrap}
+.mission-neu{min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid var(--lo-blau);background:var(--lo-karte);color:var(--lo-blau);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.mission.geschafft{animation:mission-pop .4s ease-out}@keyframes mission-pop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}}
+/* Lehrkraft-Link und -Seite */
+.lehrkraft-link{display:inline-block;margin-left:6px;font-size:.88rem;color:var(--lo-grau)!important;text-decoration:underline}
+.lehrkraft-seite{border-top:6px solid var(--lo-grau)!important}
+.lehrkraft-zurueck{display:inline-block;margin-bottom:8px;font-weight:700}
+footer a{color:var(--lo-grau)}
+.lehrkraft-seite .warning{background:#eef3f9!important;border-left-color:#9fb2c8!important}
 </style>
 </head>
 <body id="top">
   <header class="hero">
-    <span class="tag">Lernübersicht · Realschule Baden-Württemberg</span>
+    <span class="tag">Mathe · Klasse 5 und 6</span> <a class="lehrkraft-link" href="#lehrkraefte">👩‍🏫 Für Lehrkräfte</a>
     <h1>Mathe lernen: Klasse 5 und 6</h1>
     <p>Die wichtigsten Grundlagen mit Bildern erklärt – dazu interaktive Aufgaben zum Eintippen, verständliche Rückmeldungen und Rechentipps.</p>
     <p><a href="#inhaltsverzeichnis">Direkt zu den Themen ↓</a></p>
@@ -522,7 +601,7 @@ h2,h3{color:var(--lo-tinte)}
         <div class="discovery-controls"><label for="round-number">Meine Zahl: <output data-out="round-number">1 248</output><input id="round-number" data-control="round-number" type="range" min="1240" max="1260" value="1248"></label></div>
         <div class="discovery-track" aria-hidden="true"><span class="discovery-marker" data-visual="round-marker"></span></div>
         <p class="discovery-result" data-out="round-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Welche Zahl liegt genau in der Mitte zwischen 1&nbsp;200 und 1&nbsp;300?</p>
+        <p class="discovery-feedback">Denkfrage: Welche Zahl liegt genau in der Mitte zwischen 1&nbsp;200 und 1&nbsp;300?</p>
       </div>
       <h3>Zehnerpotenzen als Abkürzung</h3>
       <p>Beim Multiplizieren mit 10, 100 oder 1&nbsp;000 rücken die Ziffern im Stellenwertsystem nach links. Beim Dividieren rücken sie nach rechts.</p>
@@ -592,7 +671,7 @@ h2,h3{color:var(--lo-tinte)}
           <label for="factor-b">Zweiter Faktor <input id="factor-b" data-control="factor-b" type="range" min="2" max="9" value="3"><output data-out="factor-b">3</output></label>
         </div>
         <p class="discovery-result" data-out="operation-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Warum ergeben die beiden Teilprodukte zusammen immer dasselbe wie die ganze Multiplikation?</p>
+        <p class="discovery-feedback">Denkfrage: Warum ergeben die beiden Teilprodukte zusammen immer dasselbe wie die ganze Multiplikation?</p>
       </div>
       <details><summary>Üben: Grundrechenarten und Rechenreihenfolge · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> 4&nbsp;086 + 2&nbsp;759</li><li><span class="level level-easy">Leicht</span> 8&nbsp;000 − 3&nbsp;476</li><li><span class="level level-medium">Mittel</span> 48 · 25</li><li><span class="level level-medium">Mittel</span> 1&nbsp;428 : 7</li><li><span class="level level-medium">Mittel</span> Schreibe 3⁴ als Multiplikation und berechne das Ergebnis.</li><li><span class="level level-hard">Knifflig</span> 36 − 4 · 6 + 2</li></ol>
@@ -621,7 +700,7 @@ h2,h3{color:var(--lo-tinte)}
         <p class="discovery-intro">Wähle eine Zahl. Schau auf die letzte Ziffer und bilde die Quersumme, um die Teilbarkeitsregeln selbst zu entdecken.</p>
         <div class="discovery-controls"><label for="div-number">Zahl <input id="div-number" data-control="div-number" type="number" min="10" max="999" value="246"></label></div>
         <p class="discovery-result" data-out="div-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Welche Information über die Zahl verrät dir, ob sie durch 2 teilbar ist – und welche hilft bei 3?</p>
+        <p class="discovery-feedback">Denkfrage: Welche Information über die Zahl verrät dir, ob sie durch 2 teilbar ist – und welche hilft bei 3?</p>
       </div>
       <details><summary>Üben: Teilbarkeit · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> Ist 246 durch 2 teilbar? Begründe mit der Teilbarkeitsregel.</li><li><span class="level level-medium">Mittel</span> Welche der Zahlen 246, 315 und 420 sind durch 2, 3, 5 und 10 teilbar?</li><li><span class="level level-hard">Knifflig</span> Bestimme ggT und kgV von 8 und 12.</li></ol>
@@ -662,7 +741,7 @@ h2,h3{color:var(--lo-tinte)}
         </div>
         <div data-visual="fraction-pie" role="img" aria-label="Kreisbild des ausgewählten Bruchs" style="width:150px;height:150px;margin:1rem auto;border:3px solid #243d59;border-radius:50%;background:conic-gradient(#2873b9 0% 75%, #dce8f5 75% 100%);"></div>
         <p class="discovery-result" data-out="fraction-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Wenn du Zähler und Nenner verdoppelst, verändert sich dann die gefärbte Menge?</p>
+        <p class="discovery-feedback">Denkfrage: Wenn du Zähler und Nenner verdoppelst, verändert sich dann die gefärbte Menge?</p>
       </div>
       <h3>Brüche vergleichen</h3>
       <ul><li>Gleicher Nenner: Der größere Zähler bedeutet den größeren Bruch.</li><li>Gleicher Zähler: Der kleinere Nenner bedeutet die größeren Stücke.</li><li>Sonst auf einen gemeinsamen Nenner bringen oder mit passenden gleichwertigen Brüchen vergleichen.</li></ul>
@@ -703,7 +782,7 @@ h2,h3{color:var(--lo-tinte)}
         <div class="discovery-controls"><label for="decimal-tenths">Zehntel: <output data-out="decimal-tenths">4</output><input id="decimal-tenths" data-control="decimal-tenths" type="range" min="0" max="10" value="4"></label></div>
         <div class="discovery-bar" aria-label="Zehntel-Balken"><span data-visual="decimal-bar"></span></div>
         <p class="discovery-result" data-out="decimal-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Warum ist 0,4 dasselbe wie 4/10 – und warum ist das weniger als 1?</p>
+        <p class="discovery-feedback">Denkfrage: Warum ist 0,4 dasselbe wie 4/10 – und warum ist das weniger als 1?</p>
       </div>
       <h3>Bruch und Dezimalzahl</h3>
       <p>Brüche mit Nenner 10, 100 oder 1&nbsp;000 lassen sich direkt als Dezimalzahl schreiben: 7/10 = 0,7; 23/100 = 0,23. Dezimalzahlen mit endlichen Nachkommastellen kannst du als Bruch schreiben: 0,35 = 35/100 = 7/20.</p>
@@ -731,7 +810,7 @@ h2,h3{color:var(--lo-tinte)}
         </div>
         <div class="discovery-track" aria-hidden="true"><span class="discovery-marker" data-visual="negative-marker"></span></div>
         <p class="discovery-result" data-out="negative-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Was passiert mit deinem Ergebnis, wenn du statt +5 nun −5 Schritte gehst?</p>
+        <p class="discovery-feedback">Denkfrage: Was passiert mit deinem Ergebnis, wenn du statt +5 nun −5 Schritte gehst?</p>
       </div>
       <h3>Multiplizieren und Dividieren mit Vorzeichen</h3>
       <div class="table-wrap"><table>
@@ -819,7 +898,7 @@ h2,h3{color:var(--lo-tinte)}
         </div>
         <div class="discovery-bar" aria-hidden="true"><span data-visual="percent-bar"></span></div>
         <p class="discovery-result" data-out="percent-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Wenn du den Prozentsatz verdoppelst, was passiert mit dem Anteil? Und wenn du die Grundmenge verdoppelst?</p>
+        <p class="discovery-feedback">Denkfrage: Wenn du den Prozentsatz verdoppelst, was passiert mit dem Anteil? Und wenn du die Grundmenge verdoppelst?</p>
       </div>
       <details><summary>Üben: Prozent als Anteil · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> Schreibe 40 % als gekürzten Bruch und als Dezimalzahl.</li><li><span class="level level-medium">Mittel</span> Wie viel sind 10 % von 250?</li><li><span class="level level-hard">Knifflig</span> Ein Pullover kostet 60 €. Wie viel sind 25 % des Preises? Erkläre, warum 25 % ein Viertel ist.</li></ol>
@@ -859,7 +938,7 @@ h2,h3{color:var(--lo-tinte)}
           <text x="180" y="151" text-anchor="middle" font-size="15" fill="#17283f">Die Seite mit dem größeren Wert sinkt.</text>
         </svg>
         <p class="discovery-result" data-out="equation-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Was musst du mit x machen, damit 2x + 3 genau 11 wird?</p>
+        <p class="discovery-feedback">Denkfrage: Was musst du mit x machen, damit 2x + 3 genau 11 wird?</p>
       </div>
       <details><summary>Üben: Terme und Gleichungen · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> Berechne 2x + 5 für x = 6.</li><li><span class="level level-medium">Mittel</span> Fasse 4a + 3a − a zusammen.</li><li><span class="level level-medium">Mittel</span> Löse y − 8 = 13.</li><li><span class="level level-hard">Knifflig</span> Löse 5z = 45 und prüfe deine Lösung durch Einsetzen.</li></ol>
@@ -896,7 +975,7 @@ h2,h3{color:var(--lo-tinte)}
           <text x="160" y="188" text-anchor="middle" font-size="17" fill="#17283f" data-visual="angle-label">45°</text>
         </svg>
         <p class="discovery-result" data-out="angle-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Bei welchem Wert ist der bewegliche Schenkel genau senkrecht zum Grundschenkel?</p>
+        <p class="discovery-feedback">Denkfrage: Bei welchem Wert ist der bewegliche Schenkel genau senkrecht zum Grundschenkel?</p>
       </div>
       <details><summary>Üben: Geometrie · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> Ordne 35°, 90° und 145° den Winkelarten zu.</li><li><span class="level level-medium">Mittel</span> Ein Dreieck hat Winkel 42° und 83°. Wie groß ist der dritte Winkel?</li><li><span class="level level-hard">Knifflig</span> Was haben ein Quadrat und ein Rechteck gemeinsam – und wodurch unterscheiden sie sich?</li></ol>
@@ -946,7 +1025,7 @@ h2,h3{color:var(--lo-tinte)}
         </div>
         <div class="discovery-grid" data-visual="area-grid" aria-label="Kästchenmodell des Rechtecks"></div>
         <p class="discovery-result" data-out="area-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Wenn du die Länge um 1 erhöhst, wie viele Kästchen kommen dazu? Und wie viele neue Randstücke?</p>
+        <p class="discovery-feedback">Denkfrage: Wenn du die Länge um 1 erhöhst, wie viele Kästchen kommen dazu? Und wie viele neue Randstücke?</p>
       </div>
       <details><summary>Üben: Umfang, Fläche und Volumen · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> Ein Quadrat hat Seitenlänge 6 cm. Berechne seinen Umfang.</li><li><span class="level level-medium">Mittel</span> Berechne die Fläche des Quadrats und eines Dreiecks mit g = 10 cm und h = 4 cm.</li><li><span class="level level-hard">Knifflig</span> Ein Quader ist 7 cm lang, 2 cm breit und 3 cm hoch. Berechne sein Volumen und schreibe die richtige Einheit dazu.</li></ol>
@@ -972,7 +1051,7 @@ h2,h3{color:var(--lo-tinte)}
         <div class="discovery-controls"><button type="button" data-action="roll-die">Würfel 10-mal werfen</button><button type="button" data-action="reset-die">Neu anfangen</button></div>
         <div class="discovery-bars" data-visual="die-bars" role="img" aria-label="Balkendiagramm der Würfelhäufigkeiten"></div>
         <p class="discovery-result" data-out="chance-result" aria-live="polite">Noch keine Würfe. Bei einem fairen Würfel sind alle sechs Zahlen gleich wahrscheinlich.</p>
-        <p class="discovery-feedback">Aha-Frage: Müssen nach 10 Würfen wirklich alle Zahlen gleich oft vorkommen? Was verändert sich nach 100 Würfen?</p>
+        <p class="discovery-feedback">Denkfrage: Müssen nach 10 Würfen wirklich alle Zahlen gleich oft vorkommen? Was verändert sich nach 100 Würfen?</p>
       </div>
       <details><summary>Üben: Daten und Zufall · Aufgaben mit steigendem Schwierigkeitsgrad</summary>
         <ol><li><span class="level level-easy">Leicht</span> Bestimme den Mittelwert der Werte 3, 5, 7, 9.</li><li><span class="level level-medium">Mittel</span> Bestimme die Spannweite derselben Werte.</li><li><span class="level level-hard">Knifflig</span> In einer Tüte liegen 3 rote und 5 blaue Kugeln. Wie groß ist die Wahrscheinlichkeit, blind eine rote Kugel zu ziehen?</li></ol>
@@ -1000,7 +1079,7 @@ h2,h3{color:var(--lo-tinte)}
           <label for="story-extra">Fahrtkosten in Euro <input id="story-extra" data-control="story-extra" type="range" min="0" max="10" value="4"><output data-out="story-extra">4 €</output></label>
         </div>
         <p class="discovery-result" data-out="story-result" aria-live="polite"></p>
-        <p class="discovery-feedback">Aha-Frage: Wenn eine Karte dazukommt, welcher Teil der Rechnung ändert sich? Bleiben die Fahrtkosten gleich?</p>
+        <p class="discovery-feedback">Denkfrage: Wenn eine Karte dazukommt, welcher Teil der Rechnung ändert sich? Bleiben die Fahrtkosten gleich?</p>
       </div>
     </section>
 
@@ -1049,7 +1128,7 @@ h2,h3{color:var(--lo-tinte)}
           <button type="submit">Antwort prüfen</button>
         </form>
         <p class="discovery-result" data-out="check-result" aria-live="polite">Denk nach: Ist Addition oder Multiplikation zuerst dran?</p>
-        <p class="discovery-feedback">Aha-Frage: Was ändert eine Klammer um die ersten beiden Zahlen? Vergleiche dazu die Bilder unter „Verstehen“.</p>
+        <p class="discovery-feedback">Denkfrage: Was ändert eine Klammer um die ersten beiden Zahlen? Vergleiche dazu die Bilder unter „Verstehen“.</p>
       </div>
     </section>
 
@@ -1064,7 +1143,7 @@ h2,h3{color:var(--lo-tinte)}
     </section>
     <a class="top-link" href="#top">↑ Zurück nach oben</a>
   </main>
-  <footer>Mathematik verstehen heißt: Regeln erkennen, sauber rechnen und das Ergebnis prüfen.</footer>
+  <footer>Mathematik verstehen heißt: Regeln erkennen, sauber rechnen und das Ergebnis prüfen. · <a href="#lehrkraefte">Für Lehrkräfte</a></footer>
   <script>
     (() => {
       const task = (topic, level, question, answer, explanation, tips) => ({
@@ -1230,7 +1309,7 @@ h2,h3{color:var(--lo-tinte)}
         questionCard.className = "question-card";
         questionCard.style.removeProperty("background-color");
         questionCard.style.removeProperty("border-color");
-        questionLevel.textContent = item.level;
+        questionLevel.textContent = ({ Leicht: "🌱 Starter", Mittel: "🚀 Könner", Knifflig: "🔥 Profi" })[item.level] || item.level;
         questionLevel.className = `level level-${item.level === "Leicht" ? "easy" : item.level === "Mittel" ? "medium" : "hard"}`;
         questionText.textContent = item.question;
         renderTaskPicture(item);
@@ -1422,13 +1501,16 @@ h2,h3{color:var(--lo-tinte)}
         switch (lab.dataset.lab) {
           case "round": {
             const value = number(lab, "round-number");
-            const rounded = Math.floor((value + 50) / 100) * 100;
+            // Rundungsstelle hängt von der Stufe ab: Starter auf Zehner, sonst auf Hunderter
+            const unit = Number(lab.dataset.roundUnit || 100), unitName = unit === 10 ? "Zehner" : "Hunderter";
+            const base = Math.floor(value / unit) * unit, middle = base + unit / 2;
+            const rounded = Math.floor((value + unit / 2) / unit) * unit;
             output(lab, "round-number", numberFormat.format(value));
-            output(lab, "round-result", `${numberFormat.format(value)} wird auf Hunderter zu ${numberFormat.format(rounded)} gerundet. Die Mitte zwischen den Hundertern ist ${numberFormat.format(Math.floor(value / 100) * 100 + 50)}.`);
+            output(lab, "round-result", `${numberFormat.format(value)} wird auf ${unitName} zu ${numberFormat.format(rounded)} gerundet. Die Mitte zwischen ${numberFormat.format(base)} und ${numberFormat.format(base + unit)} ist ${numberFormat.format(middle)}.`);
             lab.querySelector(".discovery-track").hidden = true;
-            setDiagram(lab, "round", numberLineMarkup(1200, 1300, value, rounded, 50) +
-              '<path d="M240 35V95" stroke="#6f520f" stroke-dasharray="4 4"/><text x="240" y="145" text-anchor="middle" font-size="15" fill="#6f520f">Mitte: 1250 → ab hier aufrunden</text>',
-              `Zahlenstrahl von 1200 bis 1300. ${value} wird zu ${rounded} gerundet. Die Mitte ist 1250.`);
+            setDiagram(lab, "round", numberLineMarkup(base, base + unit, value, rounded, unit / 2) +
+              `<path d="M240 35V95" stroke="#6f520f" stroke-dasharray="4 4"/><text x="240" y="145" text-anchor="middle" font-size="15" fill="#6f520f">Mitte: ${middle} → ab hier aufrunden</text>`,
+              `Zahlenstrahl von ${base} bis ${base + unit}. ${value} wird zu ${rounded} gerundet. Die Mitte ist ${middle}.`);
             break;
           }
           case "operations": {
@@ -1859,7 +1941,7 @@ h2,h3{color:var(--lo-tinte)}
           ],
           groessen: [
             ["Messen und Schätzen: Zahlwert und Einheit gehören zusammen", "measure", "Eine Messung vergleicht eine Größe mit einer Einheit. Bei 3 cm passt eine Zentimeter-Einheit dreimal in die Länge. Ohne Einheit ist eine Größenangabe unvollständig.", "Eine Schätzhilfe ist ein Gegenstand, dessen ungefähre Größe du kennst: ein Türblatt etwa 2 m hoch, eine Wasserflasche 1 l. Solche Vergleiche helfen, unplausible Ergebnisse zu erkennen.", "Schätze die Länge deines Hefts, miss dann mit dem Lineal und vergleiche. Wie groß war deine Abweichung?", "Miss ein Heft und eine Tür. Lies am Lineal vom Nullstrich aus, nicht vom Rand. Notiere Schätzung, Messwert und Einheit."],
-            ["Einheiten umrechnen: kleine Stücke zählen", "units", "Ein Meterband bleibt gleich lang, egal ob du Meter oder Zentimeter zählst. Ein Zentimeter ist viel kürzer als ein Meter. Deshalb brauchst du 100 Zentimeter für dieselbe Länge wie 1 Meter.", "Bei einem Boden zählst du kleine Quadrate, nicht nur die Stücke am Rand. In einer Kiste zählst du kleine Würfel, auch die über dem Boden. Die Bilder zeigen dir erst eine Reihe, dann alle Reihen und schließlich alle Schichten.", "Beginne mit der Strecke und schiebe den Bildschritt von 0 bis 3. Probiere danach den Boden und die Kiste. Was zählst du jeweils: Abschnitte, Fliesen oder Würfel?"],
+            ["Einheiten umrechnen: kleine Stücke zählen", "units", "Ein Meterband bleibt gleich lang, egal ob du Meter oder Zentimeter zählst. Ein Zentimeter ist viel kürzer als ein Meter. Deshalb brauchst du 100 Zentimeter für dieselbe Länge wie 1 Meter.", "Bei einem Boden zählst du kleine Quadrate, nicht nur die Stücke am Rand. In einer Kiste zählst du kleine Würfel, auch die über dem Boden. Die Bilder zeigen dir erst eine Reihe, dann alle Reihen und schließlich alle Schichten.", "Beginne mit der Strecke und schiebe „Bild Schritt für Schritt“ von 0 bis 3. Probiere danach den Boden und die Kiste. Was zählst du jeweils: Abschnitte, Fliesen oder Würfel?"],
             ["Mit Größen rechnen: Einheiten zuerst angleichen", "time", "2 h 15 min sind 135 min. Erst wenn alle Angaben dieselbe Einheit haben, kannst du sie sicher addieren oder vergleichen.", "Bei Uhrzeiten musst du Übergänge über 60 Minuten beachten. Von 9:45 bis 10:20 sind es 15 Minuten bis 10:00 plus 20 Minuten, also 35 Minuten.", "Ändere die Startminute. Warum ist die Zeitspanne nicht einfach die Differenz der Ziffern hinter dem Doppelpunkt?"]
           ],
           prozent: [
@@ -2124,7 +2206,7 @@ h2,h3{color:var(--lo-tinte)}
           negative: [["Starttemperatur", -8, 8, -5], ["Änderung", -8, 8, 3]],
           distance: [["Erster Punkt", -8, 8, -3], ["Zweiter Punkt", -8, 8, 4]],
           measure: [["Länge in Zentimetern", 1, 10, 6]],
-          units: [["Wie viele große Einheiten?", 1, 5, 1], ["Was messen wir?", ["Strecke", "Boden", "Kiste"], 0], ["Bildschritt (0 bis 3)", 0, 3, 0]],
+          units: [["Wie viele große Einheiten?", 1, 5, 1], ["Was messen wir?", ["Strecke", "Boden", "Kiste"], 0], ["Bild Schritt für Schritt", 0, 3, 0]],
           time: [["Startminute nach 9 Uhr", 0, 59, 45], ["Dauer in Minuten", 1, 90, 35]],
           percent: [["Prozentsatz", 0, 100, 25], ["Ganzes", 20, 100, 80]],
           proportion: [["Bekannte Anzahl", 1, 8, 3], ["Stückpreis in Euro", 1, 6, 2], ["Gesuchte Anzahl", 1, 12, 5]],
@@ -2155,7 +2237,7 @@ h2,h3{color:var(--lo-tinte)}
         const task = document.createElement("div");
         task.className = "experiment-task";
         const taskTitle = document.createElement("strong");
-        taskTitle.textContent = "Deine Entdeckeraufgabe";
+        taskTitle.textContent = "Deine Aufgabe";
         const taskList = document.createElement("ol");
         mission.forEach(text => {
           const item = document.createElement("li"); item.textContent = text; taskList.append(item);
@@ -2208,7 +2290,11 @@ h2,h3{color:var(--lo-tinte)}
           comparison.clear();
           render();
         });
-        box.append(task, lead, controls, reset, coach.element, comparison.element, aha);
+        // Bild oben, Regler direkt darunter – so sieht man beim Verstellen, was passiert
+        coach.element.querySelector("h4").textContent = "Ausprobieren";
+        coach.element.insertBefore(controls, coach.element.querySelector(".coach-tabs"));
+        coach.element.insertBefore(reset, coach.element.querySelector(".coach-tabs"));
+        box.append(task, coach.element, aha, comparison.element);
         render();
         function render() {
           const values = fields.map(({ field, value }, index) => {
@@ -2220,7 +2306,7 @@ h2,h3{color:var(--lo-tinte)}
           });
           if (kind === "units") {
             fields[0].field.disabled = values[2] < 3;
-            if (values[2] < 3) fields[0].value.textContent = "Erst bei Bildschritt 3 verändern";
+            if (values[2] < 3) fields[0].value.textContent = "Erst im letzten Bild verändern";
             fields[2].value.textContent = ["Ein großes Stück", "Eine Reihe zählen", "Alle kleinen Stücke zählen", "Mehrere große Stücke"][values[2]];
           }
           const model = experimentModel(kind, values);
@@ -2260,7 +2346,7 @@ h2,h3{color:var(--lo-tinte)}
           negative: "Stelle −5 °C als Start und +3 °C als Änderung ein. Erhöhe nur die Änderung auf +6 °C.",
           distance: "Stelle die Punkte auf −3 und +3. Verschiebe nur den zweiten Punkt auf +4.",
           measure: "Stelle die Länge auf 6 cm. Verändere sie auf 8 cm und lies die Endmarkierung ab.",
-          units: "Beginne bei Strecke und Bildschritt 0. Gehe bis Bildschritt 3; ändere erst dann die Anzahl.",
+          units: "Wähle „Strecke“. Schiebe „Bild Schritt für Schritt“ von 0 bis 3. Ändere erst dann die Anzahl.",
           time: "Stelle die Startminute auf 45 und die Dauer auf 35. Ändere nur die Startminute auf 50.",
           percent: "Stelle 25 % von 40 ein. Verdopple nur das Ganze auf 80.",
           proportion: "Lass jedes Heft 2 € kosten. Ändere nur die gesuchte Anzahl von 3 auf 6.",
@@ -2282,7 +2368,7 @@ h2,h3{color:var(--lo-tinte)}
           statistics: "Stelle die Werte 2, 4 und 9 ein. Erhöhe nur den letzten Wert auf 15."
         };
         if (!actions[kind]) throw new Error(`Entdeckerauftrag fehlt: ${kind}`);
-        return [actions[kind], "Merke dir das erste Bild mit „Vorher merken“. Ändere nur den genannten Wert und vergleiche.", "Erkläre mit deinen Worten: Was hat sich verändert, was ist gleich geblieben – und warum?"];
+        return [actions[kind], "Was hat sich im Bild verändert? Was ist gleich geblieben? Sag es mit deinen Worten."];
       }
 
       function createExperimentComparison() {
@@ -2333,7 +2419,7 @@ h2,h3{color:var(--lo-tinte)}
         const visible = steps.slice(0, shown);
         if (!visible.length) {
           const prompt = document.createElement("p");
-          prompt.textContent = "Schiebe „Hilfe in kleinen Schritten“ nach rechts. Eine Karte nach der anderen wird sichtbar.";
+          prompt.textContent = "Tippe auf „💡 Tipp zeigen“. Dann siehst du einen Schritt nach dem anderen.";
           flow.append(prompt);
         }
         visible.forEach((text, index) => {
@@ -2383,6 +2469,17 @@ h2,h3{color:var(--lo-tinte)}
         const view = slider("view", "Bild auswählen");
         const help = slider("help", "Hilfe in kleinen Schritten");
         help.input.value = practice ? "0" : "1";
+        // Sichtbare Bedienung: Bild-Knöpfe mit Namen + ein Tipp-Knopf (die Regler bleiben unsichtbar für Druck und Zustand)
+        controls.hidden = true; controls.dataset.loAus = "";
+        const tabs = document.createElement("div");
+        tabs.className = "coach-tabs"; tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "Bild wählen");
+        const tipButton = document.createElement("button");
+        tipButton.type = "button"; tipButton.className = "coach-tip";
+        tipButton.addEventListener("click", () => {
+          const shown = Number(help.input.value);
+          help.input.value = shown >= steps.length ? "0" : String(shown + 1); render();
+        });
+        const niceName = name => ({ "Entdeckerbild": "Dein Bild", "Denkplan": "So gehst du vor" })[name] || name;
         const buttons = document.createElement("div");
         buttons.className = "coach-buttons";
         const button = (text, action) => {
@@ -2410,7 +2507,8 @@ h2,h3{color:var(--lo-tinte)}
         hints.id = `coach-${id}-hints`;
         hints.setAttribute("aria-live", "polite");
         help.input.setAttribute("aria-controls", `${picture.id} ${hints.id}`);
-        element.append(heading, intro, controls, buttons, picture, hints);
+        buttons.hidden = true;
+        element.append(heading, picture, tabs, tipButton, hints, controls, buttons);
         let models = [], steps = [], initialized = false;
         function render() {
           const index = Number(view.input.value), shown = Number(help.input.value);
@@ -2420,8 +2518,21 @@ h2,h3{color:var(--lo-tinte)}
           help.output.textContent = shown ? `Schritt ${shown} von ${steps.length}` : "Erst selbst überlegen";
           help.input.setAttribute("aria-valuetext", help.output.textContent);
           picture.replaceChildren(models[index].draw(shown));
+          picture.querySelectorAll("svg[viewBox]").forEach(svg => { svg.dataset.loZoom = "2.4"; });
+          tabs.replaceChildren();
+          tabs.hidden = models.length < 2;
+          models.forEach((model, i) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.textContent = niceName(model.name);
+            b.setAttribute("aria-pressed", String(i === index));
+            b.addEventListener("click", () => { view.input.value = String(i); render(); });
+            tabs.append(b);
+          });
+          tipButton.hidden = !steps.length;
+          tipButton.textContent = shown >= steps.length ? "Tipps ausblenden"
+            : shown === 0 ? `💡 Tipp zeigen (1 von ${steps.length})` : `💡 Nächster Tipp (${shown + 1} von ${steps.length})`;
           hints.replaceChildren();
-          if (shown && index !== models.length - 1) {
+          if (shown) {
             const list = document.createElement("ol");
             list.className = "coach-steps";
             steps.slice(0, shown).forEach(text => {
@@ -2432,7 +2543,7 @@ h2,h3{color:var(--lo-tinte)}
         }
         function update(views, instructions) {
           steps = instructions;
-          models = [...views, { name: "Schrittkarten", draw: shown => visualStepCards(steps, shown) }];
+          models = views.length ? [...views] : [{ name: "Tipps", draw: shown => visualStepCards(steps, shown) }];
           view.input.max = String(models.length - 1);
           help.input.max = String(steps.length);
           if (!initialized) {
@@ -2792,7 +2903,7 @@ h2,h3{color:var(--lo-tinte)}
           const notes = [
             ["1 · Gegeben", item.question],
             ["2 · Frage", taskQuestionToAnswer(item)],
-            ["3 · Mein Weg", shown ? item.tips[Math.min(shown - 1, 2)] : "Überlege zuerst selbst. Mit dem Hilfe-Regler bekommst du den nächsten Denkanstoß."]
+            ["3 · Mein Weg", shown ? item.tips[Math.min(shown - 1, 2)] : "Überlege zuerst selbst. Mit „💡 Tipp zeigen“ bekommst du einen Denkanstoß."]
           ];
           notes.forEach(([title, text]) => {
             const tile = document.createElement("div");
@@ -2867,7 +2978,7 @@ h2,h3{color:var(--lo-tinte)}
             if (step === 2) for (let cm = 1; cm < 100; cm += 1) svg += `<path d="M${30 + cm * 5} ${y + (cm % 10 ? 18 : 0)}v${cm % 10 ? 18 : 36}" stroke="#344b65"/>`;
             svg += text(30, y + 62, step === 0 ? "1 m lang" : step === 2 ? "100 kleine Abschnitte · jeder ist 1 cm lang" : `Meterstück ${row + 1}: 100 cm`, 20);
           }
-          caption = step === 0 ? "Das Band ist 1 Meter lang. Schiebe den Bildregler einen Schritt weiter: Wir teilen genau dieses Band ein."
+          caption = step === 0 ? "Das Band ist 1 Meter lang. Schiebe den Regler „Bild Schritt für Schritt“ eins weiter: Wir teilen genau dieses Band ein."
             : step === 1 ? "Die Zahlen im Band stehen für Zentimeter. Zähle die zehn Felder: Jedes ist 10 cm lang."
             : step === 2 ? "Zwischen zwei kurzen Strichen liegt 1 cm. Zehn solcher Abschnitte ergeben ein großes Feld. Zehn große Felder ergeben 1 m."
             : "Jeder gleich lange Streifen ist ein ganzes Meterstück. Zähle 100 cm für jeden Streifen dazu. Das Bild ist verkleinert, kein Bildschirm-Lineal.";
@@ -2894,7 +3005,7 @@ h2,h3{color:var(--lo-tinte)}
           if (step === 0) {
             svg = box(135, 60, 190, 190) + text(190, 40, "1 m") + text(65, 165, "1 m");
             if (isVolume) svg += `<path d="M135 60l65 -35h190v190l-65 35M325 60l65 -35M325 60v190" fill="none" stroke="#344b65" stroke-width="2"/>` + text(400, 145, "1 m");
-            caption = isVolume ? "Die Kiste ist als Schrägbild gezeichnet. Ihre drei Kanten sind jeweils 1 m lang. Der Bildregler zeigt als Nächstes eine herausgenommene Bodenschicht."
+            caption = isVolume ? "Die Kiste ist als Schrägbild gezeichnet. Ihre drei Kanten sind jeweils 1 m lang. Der Regler „Bild Schritt für Schritt“ zeigt als Nächstes eine herausgenommene Bodenschicht."
               : "Das Bild zeigt den Boden von oben. Beide Seiten sind 1 m lang. Als Nächstes legen wir eine Reihe kleiner Fliesen hinein.";
           } else if (step < 3) {
             svg = grid(100, 40, 200, isVolume || step === 2 ? 10 : 1) + text(100, 25, "10 Stück nebeneinander", 20);
@@ -3410,7 +3521,7 @@ h2,h3{color:var(--lo-tinte)}
         guide.append(guideTitle);
         while (intro.children.length > 1) guide.append(intro.children[1]);
         const short = document.createElement("p");
-        short.textContent = "Wähle unten ein Thema. 1: Probiere aus. 2: Schau dir eine Erklärung an. 3: Löse eine Aufgabe. In den Bilderhilfen wechselst du mit einem Schieberegler die Darstellung. Ein zweiter Regler zeigt dir die Hilfe Schritt für Schritt. Die Gestaltung unterstützt Schüler bis Klasse 7; der Lernstoff dieser Seite bleibt Klasse 5/6.";
+        short.textContent = "Wähle unten ein Thema. 1: Probiere aus. 2: Schau dir eine Erklärung an. 3: Löse eine Aufgabe. Unter jedem Bild kannst du ein anderes Bild wählen. Mit „💡 Tipp zeigen“ bekommst du Hilfe in kleinen Schritten.";
         intro.append(short, guide);
         const sources = document.getElementById("quellen").closest("section");
         const sourceDetails = document.createElement("details");
@@ -3419,6 +3530,20 @@ h2,h3{color:var(--lo-tinte)}
         sourceDetails.append(sourceTitle);
         while (sources.children.length) sourceDetails.append(sources.firstElementChild);
         sources.append(sourceDetails);
+        // Eigene Seite für Lehrkräfte: Bildungsplan, Quellen, Hinweise – nicht auf den Schülerseiten
+        const lehrkraft = document.createElement("section");
+        lehrkraft.id = "lehrkraefte"; lehrkraft.className = "intro lehrkraft-seite"; lehrkraft.hidden = true;
+        lehrkraft.innerHTML = '<a class="lehrkraft-zurueck" href="#inhaltsverzeichnis">← Zur Lernseite</a><h2>Für Lehrkräfte</h2><p>Hier stehen Bildungsplanbezug, Quellen und Hinweise zur Nutzung. Die Schülerseiten bleiben dadurch kurz.</p>' +
+          '<h3>Stufen</h3><p>Schülerinnen und Schüler wählen oben in jedem Thema ihr Level: 🌱 Starter (kleine Zahlen, eine Regel), 🚀 Könner (mehrere Schritte), 🔥 Profi (größere Zahlen, Sachaufgaben). Die Wahl steuert die Zahlenbereiche der Entdeckerstationen, deren Missionen und die Vorauswahl beim Üben. Sie wird nur auf dem Gerät gespeichert.</p>';
+        const bpHinweis = guide.querySelector(".warning");
+        if (bpHinweis) { const h = document.createElement("h3"); h.textContent = "Bildungsplan"; lehrkraft.append(h, bpHinweis); }
+        const quellenTitel = document.createElement("h3"); quellenTitel.textContent = "Bildungsplan-Abgleich und Quellen";
+        lehrkraft.append(quellenTitel);
+        sourceDetails.querySelectorAll(":scope > :not(summary)").forEach(el => lehrkraft.append(el));
+        sources.after(lehrkraft);
+        sources.remove();
+        guideTitle.textContent = "Lerntipps";
+        guide.querySelectorAll(".level-key .level").forEach(el => { el.textContent = ({ Leicht: "🌱 Starter", Mittel: "🚀 Könner", Knifflig: "🔥 Profi" })[el.textContent.trim()] || el.textContent; });
         let printState = [], printCoachState = [];
         window.addEventListener("beforeprint", () => {
           printState = [...document.querySelectorAll(".chapter, .learning-panel, .chapter details")].map(element => ({element, hidden: element.hidden, open: element.open}));
@@ -3520,7 +3645,8 @@ h2,h3{color:var(--lo-tinte)}
                 panels.get(key).prepend(practice);
                 topicSelect.value = topic;
                 topicSelect.closest("label").hidden = topic !== "alle";
-                select.value = "alle";
+                const gewaehlt = (["Leicht", "Mittel", "Knifflig"])[Number(localStorage.getItem("mathe56-stufe") === "koenner") + 2 * Number(localStorage.getItem("mathe56-stufe") === "profi")];
+                select.value = tasks.some(t => t.topic === topic && t.level === gewaehlt) ? gewaehlt : "alle";
                 startPractice(false);
               }
               practice.hidden = false;
@@ -3534,18 +3660,195 @@ h2,h3{color:var(--lo-tinte)}
           const selected = document.getElementById(id);
           const chapter = selected?.closest(".chapter");
           document.querySelectorAll(".chapter").forEach(item => item.hidden = item !== chapter);
-          document.querySelector(".toc").hidden = Boolean(chapter);
-          intro.hidden = Boolean(chapter);
-          sources.hidden = Boolean(chapter);
+          const lehrkraftAnsicht = id === "lehrkraefte";
+          document.getElementById("lehrkraefte").hidden = !lehrkraftAnsicht;
+          document.querySelector(".toc").hidden = Boolean(chapter) || lehrkraftAnsicht;
+          intro.hidden = Boolean(chapter) || lehrkraftAnsicht;
           practice.hidden = true;
           if (chapter) {
             chapter.showLearningStep(id === "interaktiv-ueben" ? "practice" : "discover");
             if (location.hash) chapter.querySelector("h2").focus({preventScroll: true});
             chapter.scrollIntoView({block: "start", behavior: "instant"});
+          } else if (id === "lehrkraefte") {
+            document.getElementById("lehrkraefte").scrollIntoView({block: "start", behavior: "instant"});
           } else if (id === "inhaltsverzeichnis") {
             document.querySelector(".toc").scrollIntoView({block: "start", behavior: "instant"});
           }
         }
+        // Lernoptik am Handy: alle Zeichnungen einer Entdeckerstation in eine Bildgruppe fassen, die beim Scrollen oben stehen bleibt
+        document.querySelectorAll(".discovery").forEach(station => {
+          const pics = [...station.children].filter(el => el.matches('[data-visual], .discovery-visual, svg, figure, .discovery-bars, .discovery-track, .discovery-bar, .bar-scale, .discovery-grid, .model-tiles, .experiment-expression'));
+          if (!pics.length) return;
+          const group = document.createElement("div");
+          group.className = "lo-bildgruppe";
+          station.insertBefore(group, pics[0]);
+          pics.forEach(el => group.append(el));
+        });
+        // ===== Stufen: 🌱 Starter · 🚀 Könner · 🔥 Profi (eine Wahl für Entdecken und Üben, auf dem Gerät gespeichert) =====
+        const STUFEN = [["starter", "🌱 Starter", "Leicht"], ["koenner", "🚀 Könner", "Mittel"], ["profi", "🔥 Profi", "Knifflig"]];
+        const stufeName = alt => (STUFEN.find(s => s[2] === alt) || [, alt])[1];
+        // Zahlenbereiche der Entdeckerstationen je Stufe: [min, max, start, schritt]
+        const STUFEN_BEREICHE = {
+          "round-number": [[20, 40, 34, 1], [240, 260, 248, 1], [1240, 1260, 1248, 1]],
+          "factor-a": [[11, 19, 12, 1], [11, 39, 24, 1], [21, 59, 36, 1]],
+          "factor-b": [[2, 5, 3, 1], [2, 9, 3, 1], [3, 9, 7, 1]],
+          "div-number": [[10, 99, 24, 1], [10, 999, 246, 1], [100, 9999, 2346, 1]],
+          "fraction-numerator": [[1, 3, 1, 1], [1, 7, 3, 1], [1, 11, 5, 1]],
+          "fraction-denominator": [[2, 4, 2, 1], [2, 8, 4, 1], [2, 12, 6, 1]],
+          "negative-start": [[0, 8, 2, 1], [-8, 8, -3, 1], [-8, 8, -6, 1]],
+          "negative-move": [[-4, 6, 3, 1], [-8, 8, 5, 1], [-8, 8, -7, 1]],
+          "percent-rate": [[0, 100, 50, 25], [0, 100, 25, 5], [0, 100, 35, 1]],
+          "angle-size": [[0, 180, 90, 45], [0, 180, 45, 5], [0, 180, 37, 1]],
+          "rectangle-length": [[2, 6, 4, 1], [2, 10, 6, 1], [2, 10, 7, 1]],
+          "rectangle-width": [[2, 5, 3, 1], [2, 8, 4, 1], [2, 8, 5, 1]],
+          "story-quantity": [[1, 5, 2, 1], [1, 8, 3, 1], [1, 12, 7, 1]],
+          "story-price": [[5, 10, 5, 1], [5, 20, 8, 1], [5, 25, 13, 1]],
+          "story-extra": [[0, 5, 2, 1], [0, 10, 4, 1], [0, 10, 7, 1]],
+          "check-a": [[1, 6, 2, 1], [1, 12, 4, 1], [1, 20, 9, 1]],
+          "check-b": [[1, 4, 2, 1], [1, 8, 3, 1], [1, 8, 6, 1]],
+          "check-c": [[1, 4, 2, 1], [1, 8, 2, 1], [1, 8, 7, 1]]
+        };
+        // Texte, die Zahlen nennen, passend zur Stufe
+        const STUFEN_TEXTE = {
+          round: [
+            ["Bewege die Zahl zwischen 20 und 40. Beobachte, wann sie beim Runden auf Zehner springt.", "Denkfrage: Welche Zahl liegt genau in der Mitte zwischen 30 und 40?"],
+            ["Bewege die Zahl zwischen 240 und 260. Beobachte, wann sie beim Runden auf Hunderter von 200 auf 300 springt.", "Denkfrage: Welche Zahl liegt genau in der Mitte zwischen 200 und 300?"],
+            ["Bewege die Zahl zwischen 1 240 und 1 260. Beobachte, wann sie beim Runden auf Hunderter von 1 200 auf 1 300 springt.", "Denkfrage: Welche Zahl liegt genau in der Mitte zwischen 1 200 und 1 300?"]
+          ]
+        };
+        let stufe = 0;
+        try { stufe = Math.max(0, STUFEN.findIndex(x => x[0] === localStorage.getItem("mathe56-stufe"))); } catch (e) {}
+        function stufeAnwenden(neu, speichern = true) {
+          stufe = neu;
+          if (speichern) { try { localStorage.setItem("mathe56-stufe", STUFEN[stufe][0]); } catch (e) {} }
+          document.querySelectorAll(".stufen-wahl button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.stufe) === stufe)));
+          document.querySelector('[data-lab="round"]').dataset.roundUnit = stufe === 0 ? "10" : "100";
+          for (const [key, bereiche] of Object.entries(STUFEN_BEREICHE)) {
+            const field = document.querySelector(`[data-control="${key}"]`);
+            if (!field) continue;
+            const [min, max, start, step] = bereiche[stufe];
+            field.min = String(min); field.max = String(max); field.step = String(step); field.value = String(start);
+            const sk = field.closest(".lo-regler")?.querySelector(".lo-skala");
+            if (sk) sk.innerHTML = `<span>${min.toLocaleString("de-DE")}</span><span>${max.toLocaleString("de-DE")}</span>`;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          for (const [lab, texte] of Object.entries(STUFEN_TEXTE)) {
+            const box = document.querySelector(`[data-lab="${lab}"]`); if (!box) continue;
+            const [, frage] = texte[stufe];
+            box.querySelector(".discovery-feedback").textContent = frage;
+          }
+          const levelSelect = document.getElementById("level-select");
+          if (levelSelect && !practice.hidden) { levelSelect.value = STUFEN[stufe][2]; startPractice(false); }
+        }
+        // Stufenwahl oben in jedem Thema
+        document.querySelectorAll(".chapter").forEach(chapter => {
+          const nav = chapter.querySelector(".learning-steps, .step-nav, [role=tablist]") || chapter.querySelector("h2");
+          const wahl = document.createElement("div");
+          wahl.className = "stufen-wahl"; wahl.setAttribute("role", "group"); wahl.setAttribute("aria-label", "Dein Level");
+          wahl.innerHTML = '<span class="stufen-titel">Dein Level:</span>' + STUFEN.map((s, i) => `<button type="button" data-stufe="${i}" aria-pressed="false">${s[1]}</button>`).join("");
+          wahl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) stufeAnwenden(Number(b.dataset.stufe)); });
+          (chapter.querySelector(".course-nav + h2 + p") || nav).after(wahl);
+        });
+        // Übungen: Stufennamen anzeigen, gewählte Stufe vorauswählen
+        document.querySelectorAll("#level-select option").forEach(o => { if (o.value !== "alle") o.textContent = stufeName(o.value); });
+        document.querySelectorAll(".level.level-easy, .level.level-medium, .level.level-hard").forEach(el => { el.textContent = stufeName(el.textContent.trim()); });
+        document.querySelectorAll(".chapter p").forEach(p => { if (/^Lösungen:/.test(p.textContent)) p.innerHTML = p.innerHTML.replace(/\bLeicht:/g, "Starter:").replace(/\bMittel:/g, "Könner:").replace(/\bKnifflig:/g, "Profi:"); });
+        // ===== Missionen: drei kleine Aufträge je Entdeckerstation, die sich selbst prüfen =====
+        const v = key => Number(document.querySelector(`[data-control="${key}"]`)?.value);
+        const MISSIONEN = {
+          round: () => { const u = stufe === 0 ? 10 : 100, rest = () => v("round-number") % u; return [
+            ["Stelle eine Zahl ein, die <b>abgerundet</b> wird.", () => rest() > 0 && rest() < u / 2],
+            ["Stelle eine Zahl ein, die <b>aufgerundet</b> wird.", () => rest() >= u / 2],
+            ["Stelle genau die <b>Mitte</b> ein. Dort wird schon aufgerundet!", () => rest() === u / 2]]; },
+          operations: () => [
+            [`Mach das Ergebnis größer als ${stufe === 0 ? 80 : 100}.`, () => v("factor-a") * v("factor-b") > (stufe === 0 ? 80 : 100)],
+            ["Stelle als ersten Faktor eine Zahl mit <b>5 Einern</b> ein (z. B. 15).", () => v("factor-a") % 10 === 5],
+            [stufe === 2 ? "Finde ein Ergebnis zwischen 100 und 120." : "Finde ein Ergebnis zwischen 50 und 60.", () => { const e = v("factor-a") * v("factor-b"), [lo, hi] = stufe === 2 ? [100, 120] : [50, 60]; return e >= lo && e <= hi; }]],
+          divisibility: () => [
+            ["Finde eine Zahl, die durch 2 <b>und</b> durch 5 teilbar ist.", () => v("div-number") % 10 === 0],
+            ["Finde eine Zahl, die durch 3 teilbar ist, aber <b>nicht</b> durch 2.", () => v("div-number") % 3 === 0 && v("div-number") % 2 === 1],
+            ["Finde eine Zahl, die durch 9 teilbar ist.", () => v("div-number") % 9 === 0]],
+          fraction: () => [
+            ["Färbe genau die <b>Hälfte</b>.", () => 2 * v("fraction-numerator") === v("fraction-denominator")],
+            ["Färbe <b>alle</b> Stücke – ein Ganzes.", () => v("fraction-numerator") === v("fraction-denominator")],
+            ["Färbe <b>weniger als die Hälfte</b>.", () => 2 * v("fraction-numerator") < v("fraction-denominator")]],
+          decimal: () => [
+            ["Stelle <b>0,5</b> ein – die Hälfte.", () => v("decimal-tenths") === 5],
+            ["Stelle <b>ein Ganzes</b> ein.", () => v("decimal-tenths") === 10],
+            ["Stelle eine Zahl ein, die kleiner als 0,3 ist.", () => v("decimal-tenths") < 3]],
+          negative: () => [
+            ["Lande genau auf <b>0</b>.", () => v("negative-start") + v("negative-move") === 0],
+            ["Lande im <b>Minus</b>-Bereich.", () => v("negative-start") + v("negative-move") < 0],
+            ["Lande genau auf <b>−3</b>.", () => v("negative-start") + v("negative-move") === -3]],
+          units: () => [
+            ["Schiebe „Bild Schritt für Schritt“ bis zum <b>letzten</b> Bild.", () => v("unit-step") === 3],
+            ["Nimm im letzten Bild <b>3</b> große Stücke.", () => v("unit-step") === 3 && v("unit-amount") === 3],
+            ["Wähle oben „Einen Boden“ und sieh dir die Quadrate an.", () => document.querySelector('[data-control="unit-kind"]')?.value === "area"]],
+          percent: () => [
+            ["Stelle <b>50 %</b> ein – die Hälfte.", () => v("percent-rate") === 50],
+            ["Stelle <b>100 %</b> ein – alles.", () => v("percent-rate") === 100],
+            ["Stelle <b>25 %</b> ein – ein Viertel.", () => v("percent-rate") === 25]],
+          equation: () => [
+            ["Mach die <b>linke</b> Seite schwerer.", () => 2 * v("equation-x") + 3 > 11],
+            ["Mach die <b>rechte</b> Seite schwerer.", () => 2 * v("equation-x") + 3 < 11],
+            ["Bring die Waage ins <b>Gleichgewicht</b>.", () => 2 * v("equation-x") + 3 === 11]],
+          geometry: () => [
+            ["Stelle einen <b>rechten</b> Winkel ein.", () => v("angle-size") === 90],
+            ["Stelle einen <b>stumpfen</b> Winkel ein (größer als 90°).", () => v("angle-size") > 90 && v("angle-size") < 180],
+            ["Stelle einen <b>gestreckten</b> Winkel ein (180°).", () => v("angle-size") === 180]],
+          area: () => [
+            ["Mach ein <b>Quadrat</b>.", () => v("rectangle-length") === v("rectangle-width")],
+            ["Finde eine Fläche von genau <b>24</b> Kästchen.", () => v("rectangle-length") * v("rectangle-width") === 24],
+            ["Mach den Umfang genau <b>20</b>.", () => 2 * (v("rectangle-length") + v("rectangle-width")) === 20]],
+          "word-problem": () => [
+            ["Mach die Fahrt <b>kostenlos</b>.", () => v("story-extra") === 0],
+            ["Mach die Gesamtkosten genau <b>30 €</b>.", () => v("story-quantity") * v("story-price") + v("story-extra") === 30],
+            [`Mach die Gesamtkosten größer als <b>${stufe === 0 ? 50 : 60} €</b>.`, () => v("story-quantity") * v("story-price") + v("story-extra") > (stufe === 0 ? 50 : 60)]],
+          check: () => [
+            ["Mach die Malaufgabe genau <b>12</b>.", () => v("check-b") * v("check-c") === 12],
+            ["Mach das Ergebnis genau <b>10</b>.", () => v("check-a") + v("check-b") * v("check-c") === 10],
+            [`Mach das Ergebnis größer als <b>${stufe === 0 ? 20 : 30}</b>.`, () => v("check-a") + v("check-b") * v("check-c") > (stufe === 0 ? 20 : 30)]]
+        };
+        const missionsZustand = {};
+        window.__lernpruefung = { MISSIONEN, stufeAnwenden, STUFEN_BEREICHE };
+        function missionZeigen(lab, box, frisch) {
+          const name = lab.dataset.lab, liste = MISSIONEN[name]();
+          const st = missionsZustand[name] || (missionsZustand[name] = { nr: 0 });
+          const sterne = "⭐".repeat(st.nr) + "☆".repeat(liste.length - st.nr);
+          if (st.nr >= liste.length) {
+            box.innerHTML = `<span class="mission-sterne">${sterne}</span> <b>🏆 Alle Missionen geschafft!</b> <button type="button" class="mission-neu">Nochmal</button>`;
+            box.querySelector("button").onclick = () => { st.nr = 0; missionZeigen(lab, box, true); };
+            return;
+          }
+          box.innerHTML = `<span class="mission-sterne">${sterne}</span> <span>🎯 <b>Mission ${st.nr + 1} von ${liste.length}:</b> ${liste[st.nr][0]}</span>`;
+          if (frisch) box.classList.remove("geschafft");
+        }
+        function missionPruefen(lab, box) {
+          const name = lab.dataset.lab, liste = MISSIONEN[name](), st = missionsZustand[name];
+          if (!st || st.nr >= liste.length || box.classList.contains("geschafft")) return;
+          if (liste[st.nr][1]()) {
+            box.classList.add("geschafft");
+            box.innerHTML = `<span class="mission-sterne">${"⭐".repeat(st.nr + 1)}${"☆".repeat(liste.length - st.nr - 1)}</span> <b>✅ Geschafft!</b>`;
+            st.nr++;
+            setTimeout(() => missionZeigen(lab, box, true), 1300);
+          }
+        }
+        document.querySelectorAll(".discovery[data-lab]").forEach(lab => {
+          if (!MISSIONEN[lab.dataset.lab]) return;
+          const box = document.createElement("p");
+          box.className = "mission"; box.setAttribute("aria-live", "polite");
+          lab.querySelector(".discovery-intro").after(box);
+          missionZeigen(lab, box, true);
+          lab.addEventListener("input", () => setTimeout(() => missionPruefen(lab, box), 50));
+          lab.addEventListener("change", () => setTimeout(() => missionPruefen(lab, box), 50));
+        });
+        const stufeAnwendenOhneMission = stufeAnwenden;
+        document.querySelectorAll(".stufen-wahl").forEach(w => w.addEventListener("click", e => {
+          if (!e.target.closest("button")) return;
+          for (const k in missionsZustand) missionsZustand[k].nr = 0;
+          document.querySelectorAll(".discovery[data-lab] .mission").forEach(box => missionZeigen(box.closest(".discovery"), box, true));
+        }));
+        stufeAnwenden(stufe, false);
         window.addEventListener("hashchange", route);
         route();
         const barDescriptions = {decimal: ["0", "1 Ganzes = 10 Zehntel"], percent: ["0 %", "100 % = die ganze Grundmenge"]};
@@ -3563,9 +3866,9 @@ h2,h3{color:var(--lo-tinte)}
         note.textContent = "Ein blaues Kästchen = 1 Flächeneinheit. Der grüne Außenrand zeigt den Umfang.";
         area.querySelector(".discovery-grid").after(note);
         const briefs = {
-          round: "Ziehe den Regler über 1250. Beobachte den Sprung von 1200 zu 1300.",
+          round: "Ziehe den Regler langsam nach rechts. Ab welcher Zahl springt das gerundete Ergebnis nach oben?",
           operations: "Verändere einen Faktor. Blau zeigt die Zehner, Grün die Einer.",
-          divisibility: "Tippe eine Zahl von 10 bis 999 ein. Die Karten zeigen: teilbar oder nicht?",
+          divisibility: "Tippe eine Zahl ein. Die Karten zeigen: teilbar oder nicht?",
           fraction: "Wähle alle Stücke (Nenner), dann die blauen Stücke (Zähler).",
           decimal: "Färbe Zehntel mit dem Regler. Zehn Kästchen bilden ein Ganzes.",
           negative: "Wähle den Start. Plus geht nach rechts, Minus nach links.",
@@ -3654,6 +3957,7 @@ h2,h3{color:var(--lo-tinte)}
   function mark(src){
     const box=src.closest(BOX)||document.body;
     const targets=[...box.querySelectorAll('[aria-live],[data-lo-ergebnis],output:not(.lo-wert)')].filter(e=>e.offsetParent!==null&&!e.contains(src)&&e.textContent.trim()&&e.textContent.length<400&&!e.querySelector('section,article,h1,h2,h3,.lab,.panel,input,button'));
+    watchMinText(box);liveZoom(box);
     targets.slice(0,4).forEach(e=>{if(e.dataset.loText===e.textContent)return;e.dataset.loText=e.textContent;e.classList.remove('lo-neu');void e.offsetWidth;e.classList.add('lo-neu');});
   }
   function onEdit(e){const t=e.target;if(!(t instanceof HTMLElement))return;
@@ -3667,7 +3971,7 @@ h2,h3{color:var(--lo-tinte)}
     t.classList.add('lo-stapel');});}
   function start(){scan(document);remember();stack();
     document.addEventListener('input',onEdit,true);document.addEventListener('change',onEdit,true);
-    new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('input[type=range]'))enhance(n);else if(n.querySelector&&n.querySelector('input[type=range]'))scan(n);}})
+    watchZoom(document);watchMinText(document);watchLive();document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a');if(b)setTimeout(()=>{watchLive();document.querySelectorAll(document.documentElement.dataset.loZoomIn||'#lo-nichts').forEach(x=>x.offsetParent&&liveZoom(x));},350);},true);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('svg[data-lo-zoom]'))watchZoom(n.parentNode);if(n.matches&&n.matches('svg'))watchMinText(n.parentNode||document);else if(n.querySelector&&n.querySelector('svg'))watchMinText(n);else if(n.querySelector&&n.querySelector('svg[data-lo-zoom]'))watchZoom(n);if(n.matches&&n.matches('input[type=range]'))enhance(n);else if(n.querySelector&&n.querySelector('input[type=range]'))scan(n);}})
       .observe(document.body,{childList:true,subtree:true});}
   // Werkzeug für Seiten: färbt in einem Ergebnistext eingestellte Zahlen blau und das Ergebnis nach dem letzten = orange
   function faerbe(el,werte){if(!el)return;const set=new Set((werte||[]).map(v=>fmt(v)).concat((werte||[]).map(String)));
@@ -3681,7 +3985,36 @@ h2,h3{color:var(--lo-tinte)}
         parts.push(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className=cls;sp.textContent=m[0];parts.push(sp);last=m.index+m[0].length;}
       before=(before+t).slice(-20);
       if(!parts.length)return;parts.push(document.createTextNode(t.slice(last)));const f=document.createDocumentFragment();parts.forEach(x=>f.appendChild(x));n.parentNode.replaceChild(f,n);});}
-  window.Lernoptik={faerbe,fmt};
+  // Zeichnung auf ihren Inhalt zuschneiden: viele Bilder sind für eine breite Fläche gebaut, nutzen aber nur einen Teil.
+  // Ergebnis: größere Formen und lesbare Beschriftungen, besonders am Handy. maxZoom begrenzt die Vergrößerung.
+  let zoomSvg=function(svg,maxZoom){if(!svg||!svg.getBBox)return;try{const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width)return;
+    const bb=svg.getBBox();if(!bb.width||!bb.height)return;const pad=Math.max(8,Math.min(vb.width,vb.height)*0.03);
+    let w=bb.width+2*pad,h=bb.height+2*pad;const z=Math.min(vb.width/w,maxZoom||2.2);if(z<1.15)return;
+    const cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;w=Math.max(w,vb.width/z);h=Math.max(h,bb.height+2*pad);
+    svg.setAttribute('viewBox',`${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);svg.dataset.loZoomFaktor=z.toFixed(2);}catch(e){}};
+  // Automatisch: <svg data-lo-zoom="2.4"> wird zugeschnitten, sobald es sichtbar ist (auch wenn es versteckt erzeugt wurde)
+  const zio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){zoomSvg(e.target,+e.target.dataset.loZoom||2.2);if(e.target.dataset.loZoomDone)zio.unobserve(e.target);}}),{rootMargin:'200px'}):null;
+  // Mindestschriftgröße in Zeichnungen: kein Text wird am Bildschirm kleiner als min Pixel
+  function minText(svg,min){try{const vb=svg.viewBox&&svg.viewBox.baseVal;const w=svg.getBoundingClientRect().width;if(!vb||!vb.width||!w)return;const k=w/vb.width;
+    svg.querySelectorAll('text').forEach(t=>{const fs=parseFloat(getComputedStyle(t).fontSize)||12;if(fs*k<min)t.style.fontSize=(min/k).toFixed(1)+'px';});}catch(e){}}
+  const _zoom=zoomSvg;zoomSvg=function(svg,max){_zoom(svg,max);minText(svg,+(svg.dataset.loMintext||12));if(svg.getAttribute('viewBox')!==svg.dataset.loVb0)svg.dataset.loZoomDone='1';};
+  function watchZoom(root){(root.querySelectorAll?root:document).querySelectorAll('svg[data-lo-zoom]:not([data-lo-zoom-seen])').forEach(svg=>{svg.dataset.loZoomSeen='1';svg.dataset.loVb0=svg.getAttribute('viewBox')||'';if(zio)zio.observe(svg);else zoomSvg(svg,+svg.dataset.loZoom);});}
+  // Nur Mindestschrift (ohne Zuschneiden) für Zeichnungen, die sich live verändern: <svg data-lo-mintext="12">
+  const mio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)minText(e.target,+e.target.dataset.loMintext||+document.documentElement.dataset.loMintextPx||12);}),{rootMargin:'200px'}):null;
+  // Bereiche mit Mindestschrift: <html data-lo-mintext-in=".discovery"> – gilt für alle Zeichnungen darin, auch neu erzeugte
+  const mtSel=()=>{const z=document.documentElement.dataset.loMintextIn;return 'svg[data-lo-mintext]:not([data-lo-zoom])'+(z?','+z.split(',').map(x=>x.trim()+' svg[viewBox]:not([data-lo-zoom])').join(','):'');};
+  function watchMinText(root){(root.querySelectorAll?root:document).querySelectorAll(mtSel()).forEach(svg=>{if(!svg.dataset.loMtSeen){svg.dataset.loMtSeen='1';mio&&mio.observe(svg);}minText(svg,+svg.dataset.loMintext||+document.documentElement.dataset.loMintextPx||12);});}
+  // Live-Zuschnitt für Bereiche <html data-lo-zoom-in=".discovery">: nach jeder Änderung aus der Originalgröße neu berechnen
+  function liveZoom(root){const z=document.documentElement.dataset.loZoomIn;if(!z)return;
+    (root.querySelectorAll?root:document).querySelectorAll(z.split(',').map(x=>x.trim()+' svg[viewBox]').join(',')).forEach(svg=>{
+      if(svg.closest('[data-lo-zoom]')&&svg.dataset.loZoom)return;if(!svg.getBoundingClientRect().width)return;
+      if(svg.dataset.loVbLive===undefined||svg.getAttribute('viewBox')!==svg.dataset.loVbSet)svg.dataset.loVbLive=svg.getAttribute('viewBox');
+      const mx=+document.documentElement.dataset.loZoomMax||2,mp=+document.documentElement.dataset.loMintextPx||12;
+      // zuschneiden → Schrift anheben → mit der größeren Schrift noch einmal zuschneiden, damit nichts abgeschnitten wird
+      svg.setAttribute('viewBox',svg.dataset.loVbLive);_zoom(svg,mx);minText(svg,mp);svg.setAttribute('viewBox',svg.dataset.loVbLive);_zoom(svg,mx);minText(svg,mp);svg.dataset.loVbSet=svg.getAttribute('viewBox');});}
+  const lzo='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)liveZoom(e.target);}),{rootMargin:'100px'}):null;
+  function watchLive(){const z=document.documentElement.dataset.loZoomIn;if(!z||!lzo)return;document.querySelectorAll(z).forEach(b=>{if(!b.dataset.loLzSeen){b.dataset.loLzSeen='1';lzo.observe(b);}});}
+  window.Lernoptik={faerbe,fmt,zoomSvg,watchZoom,watchMinText,liveZoom};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
