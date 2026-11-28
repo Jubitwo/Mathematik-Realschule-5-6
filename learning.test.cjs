@@ -122,7 +122,7 @@ test("Punkt vor Strich und Klammern erzeugen die passenden Plättchenmengen", ()
 
 test("Jede Reglerstation besitzt einen konkreten Auftrag und gültige Randzustände", () => {
   for (const [kind, fields] of Object.entries(settings)) {
-    assert.equal(api.experimentMission(kind).length, 3, kind);
+    assert.equal(api.experimentMission(kind).length, 2, kind); // Auftrag + Erklären (kurz gehalten, damit Schüler ihn allein lesen)
     assert.ok(api.experimentMission(kind).every(step => step.length > 25), kind);
     const initial = fields.map(([, min, max, value]) => Array.isArray(min) ? max : value);
     const cases = [initial];
