@@ -306,6 +306,7 @@
 
 
 
+
 <style id="lernoptik">
 /* ===== Lernoptik „Karoheft“ v1 – gemeinsame Gestaltung aller Lernseiten (Mathe & Physik) =====
    Farbe hat Bedeutung, auf jeder Seite gleich:
@@ -334,13 +335,14 @@ body,button,input,select,textarea{font-family:var(--lo-schrift)}
 body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 
 /* --- Regler: blau, großer Griff, Wert groß daneben, Anfang und Ende darunter --- */
-.lo-regler{display:inline-flex;flex-direction:column;gap:2px;vertical-align:middle;min-width:min(220px,100%);max-width:100%}
-.lo-regler-zeile{display:flex;align-items:center;gap:10px}
+.lo-regler{display:inline-flex!important;flex-direction:column;gap:2px;vertical-align:middle;min-width:min(220px,100%);max-width:100%}
+.lo-regler-zeile{display:flex!important;align-items:center;gap:10px}
 .lo-regler input[type=range]{flex:1 1 auto;min-width:120px;width:100%}
 .lo-wert{min-width:2.6em;padding:2px 9px!important;border-radius:999px!important;background:var(--lo-blau)!important;color:#fff!important;border:none!important;font:700 1rem/1.5 var(--lo-schrift)!important;text-align:center;white-space:nowrap;opacity:1!important}
 .lo-regler .lo-wert,.lo-wert{display:inline-block}
 label:has(.lo-regler){flex-wrap:wrap}
-.lo-skala{display:flex;justify-content:space-between;font-size:.78rem;color:var(--lo-grau);padding:0 4px;line-height:1.2}
+.lo-skala>span{display:inline!important;margin:0!important;padding:0!important}
+.lo-skala{display:flex!important;justify-content:space-between;font-size:.78rem;color:var(--lo-grau);padding:0 4px;line-height:1.2}
 input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;cursor:pointer;accent-color:var(--lo-blau);margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--lo-blau) var(--lo-fill,50%),var(--lo-linie) var(--lo-fill,50%))}
 input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--lo-linie)}
@@ -353,6 +355,7 @@ input[type=range]:focus-visible{outline:3px solid var(--lo-orange);outline-offse
 input[type=number],input[type=text],input:not([type]),select{border-color:var(--lo-linie)}
 input[type=number]:focus,input[type=text]:focus,input:not([type]):focus,select:focus{border-color:var(--lo-blau)!important;box-shadow:0 0 0 3px var(--lo-blau-hell);outline:none}
 :focus-visible{outline:3px solid var(--lo-orange);outline-offset:2px}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 
 /* --- Textmarker: was sich gerade geändert hat, leuchtet kurz orange auf --- */
 .lo-neu{animation:lo-marker 1.1s ease-out}
@@ -3651,7 +3654,7 @@ h2,h3{color:var(--lo-tinte)}
   let pending=null;
   function mark(src){
     const box=src.closest(BOX)||document.body;
-    const targets=[...box.querySelectorAll('[aria-live],[data-lo-ergebnis],output:not(.lo-wert)')].filter(e=>e.offsetParent!==null&&!e.contains(src)&&e.textContent.trim());
+    const targets=[...box.querySelectorAll('[aria-live],[data-lo-ergebnis],output:not(.lo-wert)')].filter(e=>e.offsetParent!==null&&!e.contains(src)&&e.textContent.trim()&&e.textContent.length<400&&!e.querySelector('section,article,h1,h2,h3,.lab,.panel,input,button'));
     targets.slice(0,4).forEach(e=>{if(e.dataset.loText===e.textContent)return;e.dataset.loText=e.textContent;e.classList.remove('lo-neu');void e.offsetWidth;e.classList.add('lo-neu');});
   }
   function onEdit(e){const t=e.target;if(!(t instanceof HTMLElement))return;
@@ -3667,6 +3670,19 @@ h2,h3{color:var(--lo-tinte)}
     document.addEventListener('input',onEdit,true);document.addEventListener('change',onEdit,true);
     new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('input[type=range]'))enhance(n);else if(n.querySelector&&n.querySelector('input[type=range]'))scan(n);}})
       .observe(document.body,{childList:true,subtree:true});}
+  // Werkzeug für Seiten: färbt in einem Ergebnistext eingestellte Zahlen blau und das Ergebnis nach dem letzten = orange
+  function faerbe(el,werte){if(!el)return;const set=new Set((werte||[]).map(v=>fmt(v)).concat((werte||[]).map(String)));
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.lo-du,.lo-folge,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    let before='';// Text vor dem aktuellen Knoten (für = über Knotengrenzen hinweg)
+    nodes.forEach(n=>{const t=n.nodeValue;const parts=[];let last=0;const re=/[−-]?\d+(?:[.,]\d+)*/g;let m;
+      while((m=re.exec(t))){const pre=t[m.index-1]||'';if(/[A-Za-zÄÖÜäöüß_/^²³]/.test(pre))continue;
+        const ctx=(before+t.slice(0,m.index)).replace(/\s+$/,'');const isRes=/[=≈]$/.test(ctx);const isDu=set.has(m[0])||set.has(m[0].replace('−','-'));
+        const cls=isRes&&!isDu?'lo-folge':isDu?'lo-du':null;if(!cls)continue;
+        parts.push(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className=cls;sp.textContent=m[0];parts.push(sp);last=m.index+m[0].length;}
+      before=(before+t).slice(-20);
+      if(!parts.length)return;parts.push(document.createTextNode(t.slice(last)));const f=document.createDocumentFragment();parts.forEach(x=>f.appendChild(x));n.parentNode.replaceChild(f,n);});}
+  window.Lernoptik={faerbe,fmt};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
