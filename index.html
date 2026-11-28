@@ -307,28 +307,27 @@
 
 
 
+
+
 <style id="lernoptik">
 /* ===== Lernoptik „Karoheft“ v1 – gemeinsame Gestaltung aller Lernseiten (Mathe & Physik) =====
    Farbe hat Bedeutung, auf jeder Seite gleich:
    Blau   = das, was du veränderst (Regler, Eingabe, das passende Teil im Bild)
    Orange = das, was sich dadurch ändert (Ergebnis, Textmarker)
    Grün = richtig · Rot = noch nicht richtig · Gelb = Merke
-   Schrift: Lexend (für flüssiges Lesen entwickelt). */
+   Schrift: Lexend (für flüssiges Lesen entwickelt).
+   Immer hell wie ein Heft – auch wenn das Gerät auf Dunkelmodus steht (Bilder und Kästen der Seiten sind für hell gebaut). */
 @font-face{font-family:"Lexend";src:url("lernoptik/lexend-regular.woff") format("woff");font-weight:300 449;font-display:swap}
 @font-face{font-family:"Lexend";src:url("lernoptik/lexend-medium.woff") format("woff");font-weight:450 599;font-display:swap}
 @font-face{font-family:"Lexend";src:url("lernoptik/lexend-bold.woff") format("woff");font-weight:600 900;font-display:swap}
-:root{
+:root{color-scheme:light!important;
   --lo-papier:#f5f8fc; --lo-karo:#dfe7f1; --lo-karte:#ffffff; --lo-tinte:#17212e; --lo-grau:#526173; --lo-linie:#c9d5e2;
-  --lo-blau:#1d5bd8; --lo-blau-hell:#e6eeff; --lo-orange:#e06d06; --lo-orange-hell:#fff0e0; --lo-marker:#ffd6a3;
-  --lo-gruen:#16804c; --lo-gruen-hell:#e1f3e9; --lo-rot:#c4322b; --lo-rot-hell:#fce8e5; --lo-gelb:#ffe27a; --lo-gelb-hell:#fff7d6;
+  --lo-blau:#1d5bd8; --lo-blau-hell:#e6eeff; --lo-orange:#e06d06; --lo-orange-text:#a64a00; --lo-orange-hell:#fff0e0; --lo-marker:#ffd6a3;
+  --lo-gruen:#116b3f; --lo-gruen-hell:#e1f3e9; --lo-rot:#c4322b; --lo-rot-hell:#fce8e5; --lo-gelb:#ffe27a; --lo-gelb-hell:#fff7d6;
   --lo-schrift:"Lexend","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --lo-r-klein:8px; --lo-r:14px;
   --lo-karo-muster:linear-gradient(var(--lo-karo) 1px,transparent 1px),linear-gradient(90deg,var(--lo-karo) 1px,transparent 1px);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --lo-papier:#111821; --lo-karo:#1a2430; --lo-karte:#18212c; --lo-tinte:#e8eef5; --lo-grau:#9fb0c2; --lo-linie:#2d3b4b;
-  --lo-blau:#7aa7ff; --lo-blau-hell:#1a2a47; --lo-orange:#ffa24d; --lo-orange-hell:#3a2512; --lo-marker:#6b3e12;
-  --lo-gruen:#5fd39a; --lo-gruen-hell:#143223; --lo-rot:#ff8a7e; --lo-rot-hell:#3d1c19; --lo-gelb:#8a7420; --lo-gelb-hell:#2e2810;}}
 
 /* --- Schrift: eine Familie für alles, Zahlen gleich breit --- */
 body,button,input,select,textarea{font-family:var(--lo-schrift)}
@@ -365,7 +364,7 @@ input[type=number]:focus,input[type=text]:focus,input:not([type]):focus,select:f
 /* --- Bausteine, die jede Seite nutzen kann --- */
 .lo-merke{background:var(--lo-gelb-hell);border-left:6px solid var(--lo-gelb);border-radius:var(--lo-r-klein);padding:12px 16px}
 .lo-du{color:var(--lo-blau);font-weight:700}
-.lo-folge{color:var(--lo-orange);font-weight:700}
+.lo-folge{color:var(--lo-orange-text);font-weight:700}
 
 /* --- Tabellen: auf dem Handy als Karten (Spaltenname über dem Wert) --- */
 @media (max-width:600px){
@@ -853,7 +852,7 @@ h2,h3{color:var(--lo-tinte)}
           <line x1="60" y1="55" x2="300" y2="55" stroke="#344b65" stroke-width="8" stroke-linecap="round"/>
           <line x1="85" y1="55" x2="85" y2="95" stroke="#344b65" stroke-width="3"/><line x1="275" y1="55" x2="275" y2="95" stroke="#344b65" stroke-width="3"/>
           <path d="M50 95H120L108 112H62Z" fill="#dcecfb" stroke="#1456a0" stroke-width="3"/>
-          <path d="M240 95H310L298 112H252Z" fill="#fce9be" stroke="#98701b" stroke-width="3"/>
+          <path d="M240 95H310L298 112H252Z" fill="#fce9be" stroke="#6f520f" stroke-width="3"/>
           <text x="85" y="88" text-anchor="middle" font-size="17" fill="#17283f" data-visual="left-pan">2x + 3</text>
           <text x="275" y="88" text-anchor="middle" font-size="17" fill="#17283f">11</text>
           </g>
@@ -1401,10 +1400,10 @@ h2,h3{color:var(--lo-tinte)}
         const direction = finish >= start ? 1 : -1;
         const arrow = start === finish ? "" : `<path d="M${x(start)} 58H${x(finish)}l${-direction * 9} -6m${direction * 9} 6l${-direction * 9} 6" fill="none" stroke="#1456a0" stroke-width="3"/>`;
         return `<line x1="32" y1="80" x2="448" y2="80" stroke="#344b65" stroke-width="3"/>${ticks.join("")}
-          <circle cx="${x(start)}" cy="80" r="6" fill="#98701b"/>
+          <circle cx="${x(start)}" cy="80" r="6" fill="#6f520f"/>
           ${arrow}
           <circle cx="${x(finish)}" cy="80" r="7" fill="#1456a0"/>
-          <text x="32" y="25" font-size="20" fill="#98701b">Start: ${start}</text>
+          <text x="32" y="25" font-size="20" fill="#6f520f">Start: ${start}</text>
           <text x="448" y="25" text-anchor="end" font-size="20" fill="#1456a0">Ziel: ${finish}</text>`;
       }
 
@@ -1428,7 +1427,7 @@ h2,h3{color:var(--lo-tinte)}
             output(lab, "round-result", `${numberFormat.format(value)} wird auf Hunderter zu ${numberFormat.format(rounded)} gerundet. Die Mitte zwischen den Hundertern ist ${numberFormat.format(Math.floor(value / 100) * 100 + 50)}.`);
             lab.querySelector(".discovery-track").hidden = true;
             setDiagram(lab, "round", numberLineMarkup(1200, 1300, value, rounded, 50) +
-              '<path d="M240 35V95" stroke="#98701b" stroke-dasharray="4 4"/><text x="240" y="145" text-anchor="middle" font-size="15" fill="#98701b">Mitte: 1250 → ab hier aufrunden</text>',
+              '<path d="M240 35V95" stroke="#6f520f" stroke-dasharray="4 4"/><text x="240" y="145" text-anchor="middle" font-size="15" fill="#6f520f">Mitte: 1250 → ab hier aufrunden</text>',
               `Zahlenstrahl von 1200 bis 1300. ${value} wird zu ${rounded} gerundet. Die Mitte ist 1250.`);
             break;
           }
